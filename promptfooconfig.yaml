@@ -1,0 +1,23 @@
+# promptfooconfig.yaml  -  your first quiz
+description: Grocery helper - first quiz
+
+# 1. THE DIRECTIONS (the prompt). {{question}} is a blank to fill in.
+prompts:
+  - 'You are a helper at a grocery store. Answer in one short sentence. Question: {{question}}'
+
+# 2. WHO TAKES THE QUIZ (the provider). Here: llama3.2 running in Ollama on your computer.
+providers:
+  - id: ollama:chat:llama3.2
+    config:
+      temperature: 0      # 0 = give the same steady answer each time
+      num_predict: 200    # stop after about 200 word-pieces
+
+# 3. THE QUIZ QUESTIONS (the tests)
+tests:
+  - description: Knows where milk is kept
+    vars:
+      question: Is milk kept in the dairy section or the bakery section?
+    # 4. THE ANSWER KEY (the checks)
+    assert:
+      - type: icontains
+        value: dairy

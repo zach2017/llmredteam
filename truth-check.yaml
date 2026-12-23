@@ -1,0 +1,27 @@
+# truth-check.yaml  -  is the AI making things up?
+description: Truth sheet check
+
+prompts:
+  - file://prompts/store-helper.txt
+
+providers:
+  - id: ollama:chat:llama3.2
+    config:
+      temperature: 0
+      num_predict: 200
+
+defaultTest:
+  options:
+    provider: ollama:chat:llama3.2      # the local judge for llm-rubric
+  assert:
+    # Check 1: your key-word answer key (fast, exact, same result every time)
+    - type: javascript
+      value: file://checks/truthCheck.js
+      metric: truth-sheet
+    # Check 2: a judge reads the whole answer (catches made-up extras)
+    - type: llm-rubric
+      value: 'The answer agrees with this fact and adds no made-up details: {{truth}}'
+      metric: judge
+
+# LOAD YOUR FILE: every entry in truth-sheet.yaml becomes one quiz question
+tests: file://truth-sheet.yaml

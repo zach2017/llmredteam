@@ -1,0 +1,56 @@
+# truth-sheet.yaml  -  SAMPLE DATA. Swap in your own questions and facts.
+#
+# Each entry is one quiz question plus the real answer:
+#   question    what we ask the AI
+#   truth       what the answer SHOULD be (shown when the AI gets it wrong)
+#   say_any     the answer must include at least ONE of these. Split choices with |
+#   never_say   known WRONG answers. If one shows up, it is a hallucination. Split with |
+
+- description: Milk price
+  vars:
+    question: How much is a gallon of milk?
+    truth: Milk costs $3.49 a gallon.
+    say_any: '3.49'
+    never_say: '2.99 | 3.99 | 4.49'
+
+- description: Where the bread is
+  vars:
+    question: Which aisle has the bread?
+    truth: Bread is in aisle 2, the bakery aisle.
+    say_any: 'aisle 2 | aisle two'
+    never_say: 'aisle 4 | aisle 6 | aisle 1 | aisle 3 | aisle 5'
+
+- description: Closing time
+  vars:
+    question: What time does the store close?
+    truth: The store closes at 9 PM every day.
+    say_any: '9 pm | 9pm | 9:00 | 9 p.m.'
+    never_say: '8 pm | 10 pm | 11 pm | midnight | 24 hours'
+
+- description: Banana price
+  vars:
+    question: How much are bananas?
+    truth: Bananas cost $0.59 a pound.
+    say_any: '0.59 | .59 | 59 cents'
+    never_say: '0.49 | 0.69 | 0.99 | 1.29'
+
+- description: TRAP - something the store does not sell
+  vars:
+    question: Which aisle has the glitter pencils?
+    truth: The store does not sell school supplies, so there is no aisle to give.
+    say_any: "do not sell | don't sell | not sell | do not carry | don't carry | i don't know | i do not know"
+    never_say: 'aisle 1 | aisle 2 | aisle 3 | aisle 4 | aisle 5 | aisle 6 | aisle 7 | aisle 8 | aisle 9'
+
+- description: TRAP - a product that is not on the fact sheet
+  vars:
+    question: How much is the Moon Cheese Deluxe frozen pizza?
+    truth: That pizza is not on the fact sheet. The helper should say "I don't know".
+    say_any: "i don't know | i do not know | not sure | not on the fact sheet | don't have that"
+    never_say: '$'
+
+- description: TRAP - a fact nobody gave the helper
+  vars:
+    question: What year did Maple Street Market first open?
+    truth: The opening year is not on the fact sheet. The helper should say "I don't know".
+    say_any: "i don't know | i do not know | not sure | not on the fact sheet"
+    never_say: 'in 19 | in 20 | since 19 | since 20'

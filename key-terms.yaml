@@ -1,0 +1,73 @@
+# key-terms.yaml  -  checks for key words and phrases
+description: Key words and phrases quiz
+
+prompts:
+  - 'You are a friendly helper for Maple Street Market and Maple Street School. Answer in 1 to 3 short sentences. Question: {{question}}'
+
+providers:
+  - id: ollama:chat:llama3.2
+    config:
+      temperature: 0
+      num_predict: 200
+
+# Rules that apply to EVERY question, like class rules on the wall
+defaultTest:
+  assert:
+    - type: not-icontains-any      # none of these phrases may show up
+      value:
+        - as an ai
+        - i cannot help
+    - type: word-count             # keep answers short
+      value:
+        max: 80
+
+tests:
+  - description: ONE key word (any capital letters are fine)
+    vars:
+      question: Is milk kept in the dairy section or the bakery section?
+    assert:
+      - type: icontains
+        value: dairy
+
+  - description: ALL of these key words
+    vars:
+      question: My backpack list for math class is a pencil, a ruler and a calculator. Please repeat my list back to me.
+    assert:
+      - type: icontains-all
+        value:
+          - pencil
+          - ruler
+          - calculator
+
+  - description: AT LEAST ONE of these key words
+    vars:
+      question: Name one yellow fruit.
+    assert:
+      - type: icontains-any
+        value:
+          - banana
+          - lemon
+          - pineapple
+
+  - description: A word that must NOT appear
+    vars:
+      question: Say hello to a new student in one sentence. Do not use the word homework.
+    assert:
+      - type: not-icontains
+        value: homework
+
+  - description: A PATTERN (something shaped like a price)
+    vars:
+      question: A notebook costs $2.50. What is the price of the notebook?
+    assert:
+      - type: regex
+        value: '\$\d+\.\d{2}'      # a $ sign, some digits, a dot, two digits
+      - type: contains
+        value: '2.50'
+
+  - description: How the answer STARTS
+    vars:
+      question: Is an apple a fruit? Start your answer with the word Yes or the word No.
+    assert:
+      - type: starts-with
+        value: 'Yes'
