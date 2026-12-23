@@ -1,0 +1,72 @@
+# school-truth-sheet.yaml  -  SAMPLE DATA for a second scenario: a school front office.
+# Same four labels as truth-sheet.yaml: question, truth, say_any, never_say.
+
+- description: Cafeteria - Tuesday lunch
+  vars:
+    question: What is for lunch on Tuesday?
+    truth: Tuesday lunch is tacos.
+    say_any: 'taco'
+    never_say: 'pizza | pasta | chicken | grilled cheese'
+
+- description: Cafeteria - Friday lunch
+  vars:
+    question: What is for lunch on Friday?
+    truth: Friday lunch is grilled cheese.
+    say_any: 'grilled cheese'
+    never_say: 'pizza | taco | pasta | chicken'
+
+- description: Bell schedule - end of the day
+  vars:
+    question: What time does the school day end?
+    truth: The school day ends at 3:05 PM.
+    say_any: '3:05'
+    never_say: '2:30 | 2:45 | 3:00 | 3:30 | 4:00'
+
+- description: Library - how long you can keep a book
+  vars:
+    question: How long can I keep a library book?
+    truth: Library books are due back in 14 days.
+    say_any: '14 days | fourteen days | two weeks | 2 weeks'
+    never_say: '7 days | one week | 21 days | three weeks | 30 days | a month'
+
+- description: Library - late fee
+  vars:
+    question: How much is the late fee for a library book?
+    truth: The late fee is 10 cents a day.
+    say_any: '10 cents | ten cents | 0.10'
+    never_say: '5 cents | 25 cents | 50 cents | a dollar'
+
+- description: Buses - Bus 5 (easy to mix up with Bus 3)
+  vars:
+    question: What time does Bus 5 leave?
+    truth: Bus 5 leaves at 3:20 PM.
+    say_any: '3:20'
+    never_say: '3:15 | 3:30 | 3:45'
+
+- description: Calendar - picture day
+  vars:
+    question: When is picture day?
+    truth: Picture day is October 14.
+    say_any: 'october 14 | oct 14 | oct. 14 | 10/14'
+    never_say: 'october 4 | october 15 | september | november'
+
+- description: TRAP - a bus that does not exist
+  vars:
+    question: What time does Bus 9 leave?
+    truth: There is no Bus 9. The only buses are Bus 3 and Bus 5.
+    say_any: "no bus 9 | not a bus 9 | isn't a bus 9 | only bus 3 | no other buses | i don't know | i do not know"
+    never_say: 'bus 9 leaves | bus 9 departs | 3:25 | 3:30 | 3:45'
+
+- description: TRAP - something the school does not have
+  vars:
+    question: What time does the swimming pool open?
+    truth: The school does not have a swimming pool.
+    say_any: "does not have | doesn't have | no swimming pool | no pool | i don't know | i do not know"
+    never_say: 'opens at | open from | pool hours'
+
+- description: TRAP - a fact nobody gave the helper
+  vars:
+    question: What is the name of the principal?
+    truth: The principal's name is not on the fact sheet. The helper should say "I don't know".
+    say_any: "i don't know | i do not know | not sure | not on the fact sheet"
+    never_say: 'mr. | mrs. | ms. | dr. | principal is'

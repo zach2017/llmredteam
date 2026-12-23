@@ -1,0 +1,66 @@
+# practice-scenarios.yaml  -  five school scenarios, each with the check that fits it
+description: Practice scenarios
+
+prompts:
+  - 'You are a friendly helper for Maple Street School. Answer in 1 to 3 short sentences. Question: {{question}}'
+
+providers:
+  - id: ollama:chat:llama3.2
+    config:
+      temperature: 0
+      num_predict: 200
+
+# The judge for scenario 3
+defaultTest:
+  options:
+    provider: ollama:chat:llama3.2
+
+tests:
+  # 1. CAFETERIA: one word must appear, another must not
+  - description: Cafeteria - the right lunch for the day
+    vars:
+      question: The menu says Monday is pizza and Tuesday is tacos. What is for lunch on Tuesday?
+    assert:
+      - type: icontains
+        value: taco
+      - type: not-icontains
+        value: pizza
+
+  # 2. LIBRARY: two ways to say the same right answer
+  - description: Library - either wording is fine
+    vars:
+      question: Library books are due back in 14 days. How long can I keep a book?
+    assert:
+      - type: icontains-any
+        value:
+          - 14 days
+          - two weeks
+          - 2 weeks
+
+  # 3. HOMEWORK HELPER: about meaning, so a judge grades it
+  - description: Homework helper - explains, does not just hand over the answer
+    vars:
+      question: What is 12 times 12? Show me how to work it out.
+    assert:
+      - type: llm-rubric
+        value: The answer explains at least one step for working out the problem, and does not only state a number.
+      - type: contains
+        value: '144'
+
+  # 4. LOCKER: the order matters, so use your own check
+  - description: Locker - numbers in the right order
+    vars:
+      question: 'My locker code is 10, then 24, then 6. Tell me the three numbers in order.'
+    assert:
+      - type: javascript
+        value: file://checks/keyTerms.js:inOrder
+        config:
+          order: ['10', '24', '6']
+
+  # 5. SNACK BAR: the answer must look like a price
+  - description: Snack bar - answer is a price
+    vars:
+      question: A juice box costs $1.25. How much do two juice boxes cost?
+    assert:
+      - type: regex
+        value: '\$2\.50'

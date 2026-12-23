@@ -20,6 +20,7 @@ run_quiz "Quiz 1: first quiz"             promptfooconfig.yaml first-quiz.html
 run_quiz "Quiz 2: key words and phrases"  key-terms.yaml       key-terms.html
 run_quiz "Quiz 3: custom checks"          custom-checks.yaml   custom-checks.html
 run_quiz "Quiz 4: truth sheet"            truth-check.yaml     truth-check.html
+run_quiz "Quiz 5: school office"          school-check.yaml    school-check.html
 
 echo
 if [ "$failed" -eq 1 ]; then
